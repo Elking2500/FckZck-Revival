@@ -1257,7 +1257,6 @@ static void FZHookExpiryMethods(void) {
             }
         });
     }
-    NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
     FZ(@"FckZck local: starting compatibility scan");
     FZHookSymbolsInAppImages();
     FZHookExpiryMethods();
