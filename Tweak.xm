@@ -1258,23 +1258,10 @@ static void FZHookExpiryMethods(void) {
         });
     }
     NSString *bundlePath = [[NSBundle mainBundle] bundlePath];
-    NSString *frameworkPath = [bundlePath stringByAppendingPathComponent:@"Frameworks/SharedModules.framework/SharedModules"];
-    MSImageRef image = MSGetImageByName([frameworkPath UTF8String]);
-
-    if (!image) {
-        FZ(@"FckZck: failed to load image at path: %@", frameworkPath);
-        FZHookSymbolsInAppImages();
-        FZHookExpiryMethods();
-        return;
-    }
-
-    hookSymbol(image, "_WAAppExpirationDate", (void *)&_new_WAAppExpirationDate, (void **)&_orig_WAAppExpirationDate);
-    hookSymbol(image, "_WABuildDate", (void *)&_new_WABuildDate, (void **)&_orig_WABuildDate);
-    hookSymbol(image, "_WABuildVersion", (void *)&_new_WABuildVersion, (void **)&_orig_WABuildVersion);
-    hookSymbol(image, "_WABuildHash", (void *)&_new_WABuildHash, (void **)&_orig_WABuildHash);
-    hookSymbol(image, "_WADeprecatedPlatformCutOffDate", (void *)&_new_WADeprecatedPlatformCutOffDate, (void **)&_orig_WADeprecatedPlatformCutOffDate);
-    hookSymbol(image, "_WAIsPlatformDeprecated", (void *)&_new_WAIsPlatformDeprecated, (void **)&_orig_WAIsPlatformDeprecated);
-    hookSymbol(image, "_WAShouldShowPlatformDeprecationNags", (void *)&_new_WAShouldShowPlatformDeprecationNags, (void **)&_orig_WAShouldShowPlatformDeprecationNags);
+    FZ(@"FckZck local: starting compatibility scan");
+    FZHookSymbolsInAppImages();
+    FZHookExpiryMethods();
+    FZ(@"FckZck local: compatibility scan finished");
 }
 
 %hook WALogWriter
