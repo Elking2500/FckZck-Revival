@@ -258,7 +258,7 @@ static BOOL _new_WAShouldShowPlatformDeprecationNags(void) {
 // Looks a symbol up in SharedModules and hooks it. Symbols there are prefixed
 // with an underscore and must be looked up in that image, not with a NULL image
 // (that is why the old commented-out WAIsPlatformDeprecated hook never worked).
-static void hookSymbol(MSImageRef image, const char *name, void *replacement, void **original) {
+static __attribute__((unused)) void hookSymbol(MSImageRef image, const char *name, void *replacement, void **original) {
     void *symbol = MSFindSymbol(image, name);
     if (symbol) {
         MSHookFunction(symbol, replacement, original);
